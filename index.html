@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Världskrigen – andra världskriget och Förintelsen</title>
+  <meta name="description" content="Andra världskriget och Förintelsen för åk 7–9: tidslinjer, orsaker, Förintelsen steg för steg, källkritik och krigets följder.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#34404f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Världskrigen</h1>
+      <p class="lead">Andra världskriget och Förintelsen: varför det hände, hur det gick till och vad det ledde till.</p>
+      <div class="stations">
+        <button class="station" data-go="tid" type="button"><span class="emoji" aria-hidden="true">📅</span><b>Tidslinjen</b><small>dra händelserna i rätt ordning</small><i id="star-tid"></i></button>
+        <button class="station" data-go="orsak" type="button"><span class="emoji" aria-hidden="true">🧩</span><b>Varför krig?</b><small>sortera orsakerna</small><i id="star-orsak"></i></button>
+        <button class="station" data-go="steg" type="button"><span class="emoji" aria-hidden="true">🕯️</span><b>Förintelsen steg för steg</b><small>hur förföljelsen trappades upp</small><i id="star-steg"></i></button>
+        <button class="station" data-go="kalla" type="button"><span class="emoji" aria-hidden="true">🔍</span><b>Källdetektiven</b><small>granska källor från tiden</small><i id="star-kalla"></i></button>
+        <button class="station" data-go="foljd" type="button"><span class="emoji" aria-hidden="true">🕊️</span><b>Efter 1945</b><small>para ihop orsak och följd</small><i id="star-foljd"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">📝</span><b>Slutprovet</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <p class="note">Appen handlar om krig och folkmord. Den räknar hur väl du förstår – aldrig offer eller segrar.</p>
+      <div class="row"><button class="secondary" type="button" data-go="larare">För läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- Station 1: drag events into order, one era at a time -->
+    <section class="screen" id="tid" hidden>
+      <h2>Tidslinjen <span class="count" id="tid-count"></span></h2>
+      <p class="task" id="tid-task"></p>
+      <ol class="sortlist" id="tid-list" aria-label="Händelser att ordna"></ol>
+      <div class="row"><button class="primary" id="tid-check" type="button">Kontrollera ordningen</button><button class="primary" id="tid-next" type="button" hidden>Nästa</button></div>
+      <p class="feedback" id="tid-fb" aria-live="assertive"></p>
+    </section>
+
+    <!-- Station 2: sort causes into economic, political and ideological -->
+    <section class="screen" id="orsak" hidden>
+      <h2>Varför krig? <span class="count" id="orsak-count"></span></h2>
+      <p class="task">Vilken sorts orsak är det? Dra kortet till en låda – eller tryck på lådan.</p>
+      <div class="deck"><div class="causecard" id="orsak-card" aria-live="polite"></div></div>
+      <div class="buckets" id="orsak-buckets">
+        <button type="button" class="bucket" data-k="eko"><b>Ekonomisk</b><small>pengar, jobb, handel, råvaror</small><span class="tally" data-t="eko"></span></button>
+        <button type="button" class="bucket" data-k="pol"><b>Politisk</b><small>makt, stater, avtal, beslut</small><span class="tally" data-t="pol"></span></button>
+        <button type="button" class="bucket" data-k="ide"><b>Idéer</b><small>ideologier, myter, hat</small><span class="tally" data-t="ide"></span></button>
+      </div>
+      <p class="feedback" id="orsak-fb" aria-live="assertive"></p>
+      <div class="row"><button class="primary" id="orsak-next" type="button" hidden>Nästa kort</button></div>
+    </section>
+
+    <!-- Station 3: the Holocaust, step by step (quiet: no fanfare, no chimes) -->
+    <section class="screen" id="steg" hidden>
+      <h2>Förintelsen steg för steg <span class="count" id="steg-count"></span></h2>
+      <p class="task">Förintelsen började inte med läger. Den började med ord, lagar och utestängning – och trappades upp steg för steg. Välj vad som hände härnäst.</p>
+      <ol class="stairs" id="steg-stairs" aria-label="Det som hänt hittills"></ol>
+      <p class="question" id="steg-q"></p>
+      <div class="choices" id="steg-choices"></div>
+      <p class="feedback" id="steg-fb" aria-live="assertive"></p>
+      <div class="row"><button class="primary" id="steg-next" type="button" hidden>Fortsätt</button></div>
+    </section>
+
+    <!-- Station 4: judge sources on two criteria -->
+    <section class="screen" id="kalla" hidden>
+      <h2>Källdetektiven <span class="count" id="kalla-count"></span></h2>
+      <article class="source" id="kalla-src"></article>
+      <div class="judge">
+        <p class="crit">1. När gjordes källan?</p>
+        <div class="seg" role="group" aria-label="När gjordes källan?" id="kalla-tid">
+          <button type="button" data-v="1" aria-pressed="false">Under tiden 1933–1945</button>
+          <button type="button" data-v="0" aria-pressed="false">Senare</button>
+        </div>
+        <p class="crit">2. Gjordes den för att påverka många?</p>
+        <div class="seg" role="group" aria-label="Gjordes den för att påverka många?" id="kalla-syfte">
+          <button type="button" data-v="1" aria-pressed="false">Ja, den vill påverka</button>
+          <button type="button" data-v="0" aria-pressed="false">Nej</button>
+        </div>
+      </div>
+      <p class="hint" id="kalla-hintbox" hidden aria-live="polite"></p>
+      <div class="row"><button class="primary" id="kalla-check" type="button" disabled>Bedöm källan</button><button class="secondary" id="kalla-hint" type="button">Ledtråd</button><button class="primary" id="kalla-next" type="button" hidden>Nästa källa</button></div>
+      <div class="feedback" id="kalla-fb" aria-live="assertive"></div>
+    </section>
+
+    <!-- Station 5: match what happened with what it led to -->
+    <section class="screen" id="foljd" hidden>
+      <h2>Efter 1945 <span class="count" id="foljd-count"></span></h2>
+      <p class="task">Para ihop: tryck på något som hände, sedan på följden.</p>
+      <div class="pairs">
+        <div class="col"><p class="colhead">Det som hände</p><div id="foljd-left" class="stack"></div></div>
+        <div class="col"><p class="colhead">Det ledde till</p><div id="foljd-right" class="stack"></div></div>
+      </div>
+      <p class="feedback" id="foljd-fb" aria-live="assertive"></p>
+      <div id="foljd-done"></div>
+    </section>
+
+    <!-- The quiz: core.js fills it from BANK in app.js -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutprovet <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="larare" hidden>
+      <h2>För läraren</h2>
+      <div class="stage left">
+        <p><b>Vad appen tränar (Lgr22, historia åk 7–9)</b></p>
+        <ul class="ids">
+          <li><b>HI.7-9.2.2</b> De båda världskrigen, deras orsaker och konsekvenser. Förtryck, folkfördrivningar och folkmord. Förintelsen och Gulag. Människors motstånd mot förtryck.</li>
+          <li><b>HI.7-9.2.1</b> Europeisk nationalism, imperialism och framväxten av olika former av demokrati och diktatur.</li>
+          <li><b>HI.7-9.2.3</b> Tolkning av historiska källor från tidsperioden och granskning utifrån källkritiska kriterier. Värdering av källornas relevans utifrån historiska frågor.</li>
+        </ul>
+        <p><b>Så kan du använda den på en lektion</b></p>
+        <ol>
+          <li>Starta med Tidslinjen i par (10 min) – låt eleverna motivera ordningen högt.</li>
+          <li>Ta Varför krig? och Källdetektiven som underlag för ett samtal om orsakstyper och tendens.</li>
+          <li>Gör Förintelsen steg för steg lugnt och gemensamt, och avsluta med Slutprovet enskilt.</li>
+        </ol>
+        <p><b>Så är stationerna byggda</b></p>
+        <ul class="ids">
+          <li>Källdetektiven börjar med ett genomgånget exempel och har en ledtråd. Efter varje svar kommer en förklaring – vid fel en förklaring av just det misstaget.</li>
+          <li>Det eleven missar kommer tillbaka en gång i slutet av omgången (orsakskort, källor och slutprovet). Poängen räknar första försöket.</li>
+          <li>En station är klar vid minst 80 % rätt. Varje resultat avslutas med ”Det här kan du nu” och en fråga till klassen att diskutera – bra att visa på storskärm.</li>
+        </ul>
+        <p class="fine">Stationen om Förintelsen har inga fanfarer och inget tidtagarur. Årtal och siffror är avrundade där forskningen anger spann. Inget om eleven lämnar enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
